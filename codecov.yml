@@ -12,3 +12,8 @@ coverage:
     patch:
       default:
         informational: true
+
+# eBPF loading/attachment: needs root and a kernel with eBPF, so it can't run
+# under unit tests. The whole file is that loader (no testable logic in it).
+ignore:
+  - "linux-game-haptics-router/src/ebpf.rs"
