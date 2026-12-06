@@ -1302,7 +1302,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "linux-game-haptics-router"
-version = "0.2.5"
+version = "0.2.6"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1322,14 +1322,14 @@ dependencies = [
 
 [[package]]
 name = "linux-game-haptics-router-common"
-version = "0.2.5"
+version = "0.2.6"
 dependencies = [
  "bson",
 ]
 
 [[package]]
 name = "linux-game-haptics-router-e2e"
-version = "0.2.5"
+version = "0.2.6"
 dependencies = [
  "anyhow",
  "buttplug_core",
@@ -1344,7 +1344,7 @@ dependencies = [
 
 [[package]]
 name = "linux-game-haptics-router-ebpf"
-version = "0.2.5"
+version = "0.2.6"
 dependencies = [
  "aya-ebpf",
  "aya-log-ebpf",

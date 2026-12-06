@@ -1,3 +1,12 @@
+## [0.2.6](https://github.com/madrigal-eschat/linux-game-haptics-router/compare/v0.2.5...v0.2.6) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** update lockfile to clear RustSec advisories ([c43db8f](https://github.com/madrigal-eschat/linux-game-haptics-router/commit/c43db8f8b9e6290e1a826a31824f34ef09c5fc4a))
+* **ebpf:** drop unnecessary unsafe around bpf_get_current_pid_tgid ([0fff594](https://github.com/madrigal-eschat/linux-game-haptics-router/commit/0fff594558c1f8929bae5d6a431bd0b9c51abb60))
+* use AsyncFd::register instead of deprecated AsyncFd::new ([7935024](https://github.com/madrigal-eschat/linux-game-haptics-router/commit/793502425da6570df6e6e15856d5ba4cb86db4bb))
+
 ## [0.2.5](https://github.com/madrigal-eschat/linux-game-haptics-router/compare/v0.2.4...v0.2.5) (2026-10-10)
 
 
