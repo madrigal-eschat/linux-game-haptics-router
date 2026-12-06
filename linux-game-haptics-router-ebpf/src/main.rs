@@ -103,7 +103,7 @@ fn try_enter(ctx: &TracePointContext) -> Result<(), i64> {
         ],
     };
 
-    let tgid_pid = unsafe { aya_ebpf::helpers::bpf_get_current_pid_tgid() };
+    let tgid_pid = aya_ebpf::helpers::bpf_get_current_pid_tgid();
     let scratch = EnterScratch {
         ff_effect_ptr: arg,
         effect,
@@ -132,7 +132,7 @@ fn try_enter_erase(ctx: &TracePointContext) -> Result<(), i64> {
     let arg: u64 = unsafe { ctx.read_at(32).map_err(|_| 0i64)? };
     let effect_id = arg as i32 as i16;
 
-    let tgid_pid = unsafe { aya_ebpf::helpers::bpf_get_current_pid_tgid() };
+    let tgid_pid = aya_ebpf::helpers::bpf_get_current_pid_tgid();
     let tgid = (tgid_pid >> 32) as u32;
 
     unsafe {
@@ -167,7 +167,7 @@ pub fn sys_exit_ioctl(ctx: TracePointContext) -> i32 {
 }
 
 fn try_exit(ctx: &TracePointContext) -> Result<(), i64> {
-    let tgid_pid = unsafe { aya_ebpf::helpers::bpf_get_current_pid_tgid() };
+    let tgid_pid = aya_ebpf::helpers::bpf_get_current_pid_tgid();
     let scratch = match unsafe { ENTER_SCRATCH.get(&tgid_pid) } {
         Some(s) => s,
         None => return Ok(()), // no matching enter for this thread — not an EVIOCSFF exit
