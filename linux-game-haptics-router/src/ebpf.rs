@@ -47,7 +47,9 @@ pub async fn load_probe() -> Result<(Ebpf, mpsc::Receiver<ProbeEventMsg>)> {
     // The ring buf map fd raises EPOLLIN when new data lands, so we ride that via
     // AsyncFd instead of busy-polling with yield_now()/sleep — no CPU spent when idle.
     let ring = RingBuf::try_from(bpf.take_map("EVENTS").unwrap())?;
-    let mut async_fd = AsyncFd::new(ring)?;
+    // SAFETY: `RingBuf` owns the map's file descriptor, which stays open and unchanged
+    // for as long as the `AsyncFd` (which takes ownership of the `RingBuf`) lives.
+    let mut async_fd = unsafe { AsyncFd::register(ring) }?;
     tokio::spawn(async move {
         loop {
             let mut guard = match async_fd.readable_mut().await {
